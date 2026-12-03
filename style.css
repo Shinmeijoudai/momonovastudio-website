@@ -57,3 +57,16 @@
 /* Switch to the menu button earlier now that the header row also holds the music and language controls */
 .nav a{white-space:nowrap}
 @media(max-width:1100px){.bar .menu{display:inline-flex}.bar .wrap{position:relative}.nav{position:absolute;top:100%;left:0;right:0;background:#191423;padding:12px 25px 20px;display:none;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:.8rem}.bar-end{margin-left:auto}}
+
+@font-face {
+  font-family: "MomoNova Beat";
+  src: url("/assets/fonts/MomoNova-Beat-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+h1, h2, .btn:not(.secondary) {
+  font-family: "MomoNova Beat", var(--heading), sans-serif;
+  font-weight: 700;
+}
+h1, h2 { letter-spacing: -.025em; }
