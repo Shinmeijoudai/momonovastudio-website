@@ -144,3 +144,61 @@ preferences.addEventListener('keydown', event => {
     openMenu.querySelector('summary').focus();
   }
 });
+
+
+// Keep the header and its audio element mounted while switching website pages.
+let navigation;
+function canNavigate(url) {
+  return url.origin === location.origin && url.pathname.endsWith('/') &&
+    !url.pathname.startsWith('/play/') && !url.pathname.startsWith('/api/');
+}
+async function navigate(url, push) {
+  navigation?.abort();
+  const controller = new AbortController();
+  navigation = controller;
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw Error();
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    if (controller.signal.aborted) return;
+    const next = ['main#main', 'footer', '#welcome'].map(selector =>
+      [document.querySelector(selector), page.querySelector(selector)]);
+    if (!next[0][0] || !next[0][1] || !next[1][0] || !next[1][1]) throw Error();
+    if (push) history.pushState(null, '', url);
+    for (const [current, incoming] of next) {
+      if (current && incoming) current.replaceWith(incoming);
+      else if (current) current.remove();
+      else if (incoming) document.body.append(incoming);
+    }
+    document.title = page.title;
+    document.querySelector('.nav')?.classList.remove('open');
+    document.querySelector('.menu')?.setAttribute('aria-expanded', 'false');
+    applyLanguage(locale);
+    document.dispatchEvent(new Event('momonova:page'));
+    const main = document.querySelector('#main');
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+    const anchor = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
+  } catch {
+    if (!controller.signal.aborted) {
+      if (push) location.assign(url);
+      else location.reload();
+    }
+  }
+}
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const url = new URL(link.href);
+  if (!canNavigate(url) || (url.pathname === location.pathname && url.search === location.search)) return;
+  event.preventDefault();
+  navigate(url, true);
+});
+window.addEventListener('popstate', () => {
+  const url = new URL(location.href);
+  if (canNavigate(url)) navigate(url, false);
+  else location.reload();
+});

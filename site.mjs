@@ -9,6 +9,7 @@ menu?.addEventListener('click',()=>{
  const open=document.querySelector('.nav').classList.toggle('open');
  menu.setAttribute('aria-expanded',String(open));
 });
+function initPage(){
 const welcome=document.querySelector('#welcome');
 let dismissed=false;
 try{dismissed=Boolean(localStorage.getItem('momonova-welcome'))}catch{}
@@ -20,7 +21,7 @@ if(welcome){
  document.querySelector('#open-welcome')?.addEventListener('click',()=>welcome.showModal());
  if(location.pathname==='/'&&!dismissed){
   setTimeout(()=>{
-   if(!dismissed&&!welcome.open&&scrollY<120&&[document.body,document.documentElement].includes(document.activeElement)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)welcome.showModal();
+   if(welcome.isConnected&&!dismissed&&!welcome.open&&scrollY<120&&[document.body,document.documentElement].includes(document.activeElement)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)welcome.showModal();
   },6500);
  }
 }
@@ -238,3 +239,7 @@ if(login){
   finally{button.disabled=false;}
  });
 }
+
+}
+initPage();
+document.addEventListener('momonova:page',initPage);
