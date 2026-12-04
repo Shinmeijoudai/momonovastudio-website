@@ -2,7 +2,10 @@
 #welcome { position:fixed; inset:0; margin:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; border:0; background:transparent; color:#f5eafa; box-shadow:none; overflow:auto; }
 #welcome::backdrop { background:transparent; }
 #welcome .welcome-logo-panel { min-height:100%; box-sizing:border-box; display:grid; align-content:center; justify-items:center; gap:clamp(16px,3vw,32px); padding:clamp(24px,5vw,64px); text-align:center; }
-#welcome .welcome-logo { display:block; width:min(100%,960px); height:auto; filter:drop-shadow(0 4px 14px #000); }
+#welcome .welcome-artwork { position:relative; width:min(100%,820px,calc((100dvh - 100px) * 1.333)); }
+#welcome .welcome-logo { display:block; width:100%; height:auto; }
+#welcome .welcome-artwork-close { position:absolute; top:17.3%; left:92.9%; transform:translate(-50%,-50%); width:clamp(44px,7%,66px); aspect-ratio:1; border:0; border-radius:50%; background:transparent; cursor:pointer; }
+#welcome .welcome-artwork-close:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 #welcome .welcome-enter { min-width:160px; font-family:"MomoNova Beat",var(--heading),sans-serif; font-size:1.15rem; color:#fff; background:#08060e; border:2px solid #f77ce6; outline:3px solid #000; box-shadow:0 0 18px #f247dac0,inset 0 0 10px #aa59d65c; }
 #welcome .welcome-enter:hover,#welcome .welcome-enter:focus-visible { border-color:#75f5ff; box-shadow:0 0 22px #61eaffcc; }
-</style><button class="close" data-close type="button" aria-label="Close welcome">×</button><div class="welcome-logo-panel"><img class="welcome-logo" src="/assets/momonova-welcome-transparent.png" width="1200" height="400" alt="Welcome to MomoNova Studio. Drop the beat. Own the night."><button class="btn welcome-enter" type="button" data-close autofocus>Enter</button></div></dialog></body></html>
+</style><div class="welcome-logo-panel"><div class="welcome-artwork"><img class="welcome-logo" src="/assets/momonova-welcome-concert.webp" width="1152" height="864" alt="Welcome to MomoNova Studio. Momo and her friends play a neon concert."><button class="welcome-artwork-close" type="button" data-close aria-label="Close welcome"></button></div><button class="btn welcome-enter" type="button" data-close autofocus>Enter</button></div></dialog></body></html>
