@@ -12,17 +12,15 @@ menu?.addEventListener('click',()=>{
 function initPage(){
 const welcome=document.querySelector('#welcome');
 let dismissed=false;
-try{dismissed=Boolean(localStorage.getItem('momonova-welcome'))}catch{}
+try{dismissed=Boolean(sessionStorage.getItem('momonova-welcome-logo'))}catch{}
 if(welcome){
- const mark=()=>{dismissed=true;try{localStorage.setItem('momonova-welcome','1')}catch{}};
+ const mark=()=>{dismissed=true;try{sessionStorage.setItem('momonova-welcome-logo','1')}catch{}};
  welcome.addEventListener('close',mark);
  welcome.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>welcome.close()));
  welcome.querySelectorAll('a').forEach(a=>a.addEventListener('click',mark));
  document.querySelector('#open-welcome')?.addEventListener('click',()=>welcome.showModal());
  if(location.pathname==='/'&&!dismissed){
-  setTimeout(()=>{
-   if(welcome.isConnected&&!dismissed&&!welcome.open&&scrollY<120&&[document.body,document.documentElement].includes(document.activeElement)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)welcome.showModal();
-  },6500);
+  welcome.showModal();
  }
 }
 if('IntersectionObserver' in window){
