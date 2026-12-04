@@ -107,3 +107,22 @@ h1, h2 { letter-spacing: -.025em; }
 .account-panel .btn{font:inherit;font-weight:700;text-decoration:none}
 .account-panel .btn:not(.secondary){background:var(--rose);border-color:var(--rose);color:#1b1020}
 .login-card .btn{text-decoration:none}
+
+/* Gameplay page */
+.gameplay-video video{width:100%;aspect-ratio:16/9;background:#0b0814}
+.video-note{font-size:.9rem;color:#c9bfd6;margin-top:.6rem}
+.how-to{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin:2.5rem 0}
+.how-to h2,.skins-title{font-size:clamp(1.3rem,2.6vw,1.9rem);margin:0 0 .8rem}
+.judge-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.judge-list li{display:flex;align-items:center;gap:.9rem}
+.judge-list img{width:132px;height:auto}
+.skin-group{margin:2rem 0}
+.skin-group h3{margin:0 0 .2rem;font-size:1.15rem}
+.skin-group>p{margin:0 0 1rem;color:#c9bfd6}
+.skin-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.skin-grid li{margin:0;border:1px solid #3b3150;border-radius:.7rem;overflow:hidden;background:#1c1a28}
+.skin-grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.skin-grid span{display:flex;gap:.5rem;align-items:baseline;padding:.55rem .7rem;font-weight:600;font-size:.92rem}
+.skin-grid small{color:#ff8fc0;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.skin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.how-to{grid-template-columns:1fr}.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.skin-grid span{font-size:.82rem}}
