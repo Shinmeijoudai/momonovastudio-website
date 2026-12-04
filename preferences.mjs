@@ -1,4 +1,4 @@
-import { languages } from './languages.mjs';
+import { languages } from './languages.mjs?v=account';
 
 const language = document.querySelector('#site-language');
 const languageLabels = document.querySelectorAll('#site-language-label, #site-language-select-label');
@@ -201,4 +201,10 @@ window.addEventListener('popstate', () => {
   const url = new URL(location.href);
   if (canNavigate(url)) navigate(url, false);
   else location.reload();
+});
+
+// Close a header menu after one of its links is used, since the header stays on screen between pages.
+preferences.addEventListener('click', event => {
+  const link = event.target.closest('.preference-panel a');
+  if (link) link.closest('details').open = false;
 });

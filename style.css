@@ -96,3 +96,14 @@ h1, h2 { letter-spacing: -.025em; }
 .gem-price del{font-size:1rem;color:var(--text);margin-right:.45rem;font-weight:600}
 .gem-sale{color:#e6ac63;font-weight:800;font-size:.85rem;margin:-.3rem 0 .6rem}
 .gem-pack>p:not([class]){font-size:.78rem;margin:0 0 .4rem}
+
+/* Account menu beside the language menu */
+.account-panel{display:grid;gap:.55rem;width:min(250px,calc(100vw - 2rem))}
+.account-panel strong{font-size:1rem}
+.account-panel .btn{justify-content:center;text-align:center;width:100%}
+.account-panel p{margin:0;font-size:.82rem;color:#c9bfd6;line-height:1.4}
+.login-card{max-width:560px;margin:2rem 0;padding:1.5rem;border:1px solid #726081;border-radius:1rem;background:#1c1a28}
+.login-card .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.account-panel .btn{font:inherit;font-weight:700;text-decoration:none}
+.account-panel .btn:not(.secondary){background:var(--rose);border-color:var(--rose);color:#1b1020}
+.login-card .btn{text-decoration:none}
