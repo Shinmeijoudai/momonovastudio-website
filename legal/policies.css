@@ -1,0 +1,19 @@
+.policy-hub{max-width:920px;margin-inline:auto}
+.policy-note{color:#d9c9e3}
+.policy-categories{display:grid;gap:.8rem;margin-block:1.5rem}
+.policy-category{border:1px solid #674664;border-radius:14px;background:linear-gradient(125deg,#2b1c36,#1c1827)}
+.policy-category[open]{border-color:#dc82be}
+.policy-category summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;padding:1rem 1.1rem;border-radius:14px;font-size:1.08rem;font-weight:750;list-style:none}
+.policy-category summary::-webkit-details-marker{display:none}
+.policy-category summary::after{content:"+";color:#ff9ed3;font-size:1.35rem}
+.policy-category[open] summary::after{content:"−"}
+.policy-category summary:focus-visible,.policy-category a:focus-visible{outline:2px solid #91fff4;outline-offset:-3px}
+.policy-category ul{padding:0;margin:0;list-style:none}
+.policy-category li a{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1.1rem;border-top:1px solid #563850;color:#fbe9f7}
+.policy-category li a:hover{background:#38223d}
+.policy-category li a span[aria-hidden]{color:#ff9ed3}
+.policy-content{padding:0 1.1rem 1rem}
+.policy-content h2{font-size:1rem;margin-bottom:.35rem}
+.policy-content p{margin:.2rem 0 1rem}
+.policy-hub .policy-th,html[lang="th"] .policy-hub .policy-en{display:none}
+html[lang="th"] .policy-hub .policy-th{display:inline}
