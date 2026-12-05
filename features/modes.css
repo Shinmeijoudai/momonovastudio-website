@@ -1,0 +1,19 @@
+.feature-hero{background:linear-gradient(90deg,rgba(17,14,25,.96),rgba(17,14,25,.49) 65%,rgba(17,14,25,.35)),linear-gradient(0deg,#15151e,transparent 48%),url('/assets/features/mn_branding_brand_poster_v01.webp') center 48%/cover;padding:clamp(3rem,9vw,8rem) 0 clamp(2.5rem,6vw,5rem)}
+.feature-hero h1{font-size:clamp(2.3rem,7vw,5.25rem);line-height:1.05}
+.feature-instruction{color:#ffd1ed;margin-bottom:0}
+.feature-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1rem;padding-block:1rem 4rem}
+.mode-card{background:radial-gradient(ellipse at top,#30203c,#1b1725 72%);border:1px solid #51405c;border-radius:16px}
+.mode-card:hover,.mode-card[open]{border-color:#ef79be}
+.mode-card summary{position:relative;display:grid;list-style:none;cursor:pointer;text-align:center;padding:1rem .65rem 2.5rem;border-radius:16px}
+.mode-card summary::-webkit-details-marker{display:none}
+.mode-card summary:focus-visible{outline:2px solid #7af4ed;outline-offset:3px}
+.mode-card img{width:100%;height:clamp(100px,16vw,190px);object-fit:contain}
+.mode-name{color:#fff;font:700 clamp(1rem,2vw,1.45rem)/1.25 "MomoNova Beat",system-ui,sans-serif}
+.mode-sub{margin-top:.35rem;color:#dcd0e6;font-size:.875rem}
+.mode-toggle{position:absolute;inset:auto 0 .55rem;color:#ff9ed5;font-size:1.25rem;line-height:1}
+.mode-toggle::before{content:"+"}
+.mode-card[open] .mode-toggle::before{content:"−"}
+.mode-info{padding:1rem;border-top:1px solid #51405c;color:#f0e6f4}
+.mode-info p{margin:0}
+.mode-info a{display:inline-block;margin-top:.75rem;color:#91fff4;text-decoration:underline}
+@media(max-width:760px){.feature-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.feature-hero{background-position:58% center}.mode-card img{height:clamp(90px,25vw,160px)}}
