@@ -16,7 +16,9 @@ export const extraPageCopy = {
     "Expansion Stages",
     "Studio Updates",
     "Weekly events & seasonal drops",
-    "Check back for event dates, featured songs, and rewards when they’re announced."
+    "Check back for event dates, featured songs, and rewards when they’re announced.",
+    "Pre-registration rewards",
+    "Pre-register for the MomoNova PC Beta to receive a Thai outfit and one instrument of your choice."
   ],
   "ja": [
     "対象のプレイや報酬でBibi Coins（BC）を獲得できます。Nova Gems（NG）は今後導入予定のプレミアム通貨です。",
@@ -35,7 +37,9 @@ export const extraPageCopy = {
     "追加ステージ",
     "スタジオからのお知らせ",
     "週間イベントと季節限定アイテム",
-    "イベントの日程、おすすめ曲、報酬は発表後にここで確認できます。"
+    "イベントの日程、おすすめ曲、報酬は発表後にここで確認できます。",
+    "事前登録特典",
+    "MomoNovaのPCベータに事前登録すると、タイの衣装と好きな楽器1点がもらえます。"
   ],
   "ko": [
     "조건에 맞는 플레이와 보상으로 Bibi Coins(BC)를 얻을 수 있습니다. Nova Gems(NG)는 도입 예정인 프리미엄 화폐입니다.",
@@ -54,7 +58,9 @@ export const extraPageCopy = {
     "추가 스테이지",
     "스튜디오 소식",
     "주간 이벤트와 시즌 아이템",
-    "이벤트 날짜, 추천 곡, 보상이 발표되면 여기서 확인하세요."
+    "이벤트 날짜, 추천 곡, 보상이 발표되면 여기서 확인하세요.",
+    "사전 등록 보상",
+    "MomoNova PC 베타에 사전 등록하면 태국 의상과 원하는 악기 1개를 받을 수 있습니다."
   ],
   "zh-CN": [
     "参与符合条件的游戏并领取奖励，即可获得 Bibi Coins（BC）。Nova Gems（NG）是计划推出的高级货币。",
@@ -73,7 +79,9 @@ export const extraPageCopy = {
     "扩展舞台",
     "工作室动态",
     "每周活动与季节限定道具",
-    "活动公布后，可在此查看日期、精选歌曲和奖励。"
+    "活动公布后，可在此查看日期、精选歌曲和奖励。",
+    "预约奖励",
+    "预约 MomoNova PC 测试，即可获得一套泰式服装和一件自选乐器。"
   ],
   "zh-TW": [
     "參與符合條件的遊戲並領取獎勵，即可獲得 Bibi Coins（BC）。Nova Gems（NG）是計畫推出的高級貨幣。",
@@ -92,7 +100,9 @@ export const extraPageCopy = {
     "擴充舞台",
     "工作室動態",
     "每週活動與季節限定道具",
-    "活動公布後，可在此查看日期、精選歌曲和獎勵。"
+    "活動公布後，可在此查看日期、精選歌曲和獎勵。",
+    "預約獎勵",
+    "預約 MomoNova PC 測試，即可獲得一套泰式服裝和一件自選樂器。"
   ],
   "es": [
     "Gana Bibi Coins (BC) en partidas válidas y con recompensas. Las Nova Gems (NG) son la moneda prémium prevista.",
@@ -111,7 +121,9 @@ export const extraPageCopy = {
     "Escenarios adicionales",
     "Novedades del estudio",
     "Eventos semanales y novedades de temporada",
-    "Consulta aquí las fechas, canciones destacadas y recompensas cuando se anuncien."
+    "Consulta aquí las fechas, canciones destacadas y recompensas cuando se anuncien.",
+    "Recompensas de prerregistro",
+    "Prerregístrate en la beta de MomoNova para PC y recibe un atuendo tailandés y un instrumento a tu elección."
   ],
   "pt-BR": [
     "Ganhe Bibi Coins (BC) em partidas elegíveis e recompensas. Nova Gems (NG) são a moeda premium planejada.",
@@ -130,7 +142,9 @@ export const extraPageCopy = {
     "Palcos adicionais",
     "Novidades do estúdio",
     "Eventos semanais e itens sazonais",
-    "Confira aqui as datas, músicas em destaque e recompensas quando forem anunciadas."
+    "Confira aqui as datas, músicas em destaque e recompensas quando forem anunciadas.",
+    "Recompensas de pré-registro",
+    "Faça o pré-registro para o beta de MomoNova no PC e receba um traje tailandês e um instrumento à sua escolha."
   ],
   "id": [
     "Bibi Coins (BC) diperoleh dari permainan yang memenuhi syarat dan hadiah. Nova Gems (NG) adalah mata uang premium yang direncanakan.",
@@ -149,7 +163,9 @@ export const extraPageCopy = {
     "Panggung tambahan",
     "Kabar studio",
     "Acara mingguan dan item musiman",
-    "Lihat tanggal acara, lagu pilihan, dan hadiah setelah diumumkan."
+    "Lihat tanggal acara, lagu pilihan, dan hadiah setelah diumumkan.",
+    "Hadiah prapendaftaran",
+    "Daftar lebih awal untuk Beta PC MomoNova dan dapatkan satu busana Thailand serta satu alat musik pilihanmu."
   ],
   "th": [
     "รับ Bibi Coins (BC) จากการเล่นที่เข้าเงื่อนไขและรางวัล ส่วน Nova Gems (NG) เป็นสกุลเงินพรีเมียมที่มีแผนเปิดตัว",
@@ -168,7 +184,9 @@ export const extraPageCopy = {
     "เวทีเพิ่มเติม",
     "อัปเดตจากสตูดิโอ",
     "กิจกรรมรายสัปดาห์และไอเทมตามฤดูกาล",
-    "กลับมาดูวันจัดกิจกรรม เพลงแนะนำ และรางวัลได้เมื่อมีประกาศ"
+    "กลับมาดูวันจัดกิจกรรม เพลงแนะนำ และรางวัลได้เมื่อมีประกาศ",
+    "รางวัลลงทะเบียนล่วงหน้า",
+    "ลงทะเบียนล่วงหน้า MomoNova PC Beta เพื่อรับชุดไทยและเลือกเครื่องดนตรีได้ 1 ชิ้น"
   ],
   "vi": [
     "Kiếm Bibi Coins (BC) qua lượt chơi đủ điều kiện và phần thưởng. Nova Gems (NG) là tiền tệ cao cấp dự kiến ra mắt.",
@@ -187,7 +205,9 @@ export const extraPageCopy = {
     "Sân khấu mở rộng",
     "Tin từ studio",
     "Sự kiện hằng tuần và vật phẩm theo mùa",
-    "Xem ngày sự kiện, bài hát nổi bật và phần thưởng khi có thông báo."
+    "Xem ngày sự kiện, bài hát nổi bật và phần thưởng khi có thông báo.",
+    "Phần thưởng đăng ký trước",
+    "Đăng ký trước MomoNova PC Beta để nhận một bộ trang phục Thái Lan và một nhạc cụ tùy chọn."
   ],
   "fil": [
     "Makakakuha ng Bibi Coins (BC) sa mga kwalipikadong laro at reward. Ang Nova Gems (NG) ang nakaplanong premium currency.",
@@ -206,6 +226,8 @@ export const extraPageCopy = {
     "Mga dagdag na entablado",
     "Balita mula sa studio",
     "Lingguhang event at seasonal item",
-    "Bumalik dito para sa petsa ng event, tampok na kanta, at reward kapag inanunsiyo na."
+    "Bumalik dito para sa petsa ng event, tampok na kanta, at reward kapag inanunsiyo na.",
+    "Mga reward sa pre-registration",
+    "Magpaunang rehistro sa MomoNova PC Beta para makatanggap ng kasuotang Thai at isang instrumentong pipiliin mo."
   ]
 };
