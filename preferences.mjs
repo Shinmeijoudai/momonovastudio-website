@@ -1,3 +1,4 @@
+import { featureCopy } from './features/copy.mjs';
 import { languages } from './languages.mjs?v=account';
 
 const language = document.querySelector('#site-language');
@@ -818,6 +819,10 @@ function applyLanguage(value) {
     element.lang = locale;
   });
   localizePageCopy();
+  document.querySelectorAll('[data-feature-copy]').forEach(element => {
+    element.textContent = (featureCopy[locale] ?? featureCopy.en)[Number(element.dataset.featureCopy)];
+    element.lang = locale;
+  });
   renderMusic();
 }
 
