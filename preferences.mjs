@@ -2,7 +2,7 @@ import './features/mode-dialog.mjs';
 import './spotlight.mjs';
 import { extraPageCopy } from './extra-page-copy.mjs';
 import { featureCopy } from './features/copy.mjs';
-import { languages } from './languages.mjs?v=account';
+import { languages } from './languages.mjs?v=early-access';
 
 const language = document.querySelector('#site-language');
 const languageLabel = document.querySelector('#site-language-label');
@@ -58,7 +58,7 @@ function renderMusic() {
 const pageCopy = {
   "en": [
     "Online Rhythm Game",
-    "PC Early Access · Coming Soon",
+    "Early Access · Coming Soon",
     "Free beta registration",
     "Preview",
     "Seven keys. One beat line.",
@@ -123,7 +123,7 @@ const pageCopy = {
   ],
   "ja": [
     "オンライン音楽リズムゲーム",
-    "PC早期アクセス · 近日公開",
+    "早期アクセス · 近日公開",
     "無料ベータ登録",
     "プレビュー",
     "7つのキー、ひとつの判定ライン。",
@@ -188,7 +188,7 @@ const pageCopy = {
   ],
   "ko": [
     "온라인 리듬 게임",
-    "PC 얼리 액세스 · 출시 예정",
+    "얼리 액세스 · 출시 예정",
     "무료 베타 등록",
     "미리 보기",
     "일곱 키, 하나의 판정선.",
@@ -253,7 +253,7 @@ const pageCopy = {
   ],
   "zh-CN": [
     "在线音乐节奏游戏",
-    "PC 抢先体验 · 即将开放",
+    "抢先体验 · 即将开放",
     "免费测试报名",
     "预览",
     "七个按键，一条判定线。",
@@ -318,7 +318,7 @@ const pageCopy = {
   ],
   "zh-TW": [
     "線上音樂節奏遊戲",
-    "PC 搶先體驗 · 即將開放",
+    "搶先體驗 · 即將開放",
     "免費測試登記",
     "預覽",
     "七個按鍵，一條判定線。",
@@ -383,7 +383,7 @@ const pageCopy = {
   ],
   "es": [
     "Juego de ritmo en línea",
-    "Acceso anticipado en PC · Próximamente",
+    "Acceso anticipado · Próximamente",
     "Registro gratuito para la beta",
     "Vista previa",
     "Siete teclas, una línea de ritmo.",
@@ -448,7 +448,7 @@ const pageCopy = {
   ],
   "pt-BR": [
     "Jogo de ritmo online",
-    "Acesso antecipado no PC · Em breve",
+    "Acesso antecipado · Em breve",
     "Inscrição gratuita para o beta",
     "Prévia",
     "Sete teclas, uma linha de ritmo.",
@@ -513,7 +513,7 @@ const pageCopy = {
   ],
   "id": [
     "Gim ritme online",
-    "Akses awal PC · Segera hadir",
+    "Akses awal · Segera hadir",
     "Pendaftaran beta gratis",
     "Pratinjau",
     "Tujuh tombol, satu garis ketukan.",
@@ -578,7 +578,7 @@ const pageCopy = {
   ],
   "th": [
     "เกมดนตรีจับจังหวะออนไลน์",
-    "เปิดให้เล่นก่อนบน PC · เร็ว ๆ นี้",
+    "เปิดให้เล่นก่อน · เร็ว ๆ นี้",
     "สมัครเบต้าฟรี",
     "ตัวอย่าง",
     "เจ็ดปุ่ม หนึ่งเส้นจังหวะ",
@@ -643,7 +643,7 @@ const pageCopy = {
   ],
   "vi": [
     "Trò chơi nhịp điệu trực tuyến",
-    "Truy cập sớm trên PC · Sắp ra mắt",
+    "Truy cập sớm · Sắp ra mắt",
     "Đăng ký beta miễn phí",
     "Xem trước",
     "Bảy phím, một vạch nhịp.",
@@ -708,7 +708,7 @@ const pageCopy = {
   ],
   "fil": [
     "Online na larong ritmo",
-    "PC Early Access · Malapit na",
+    "Early Access · Malapit na",
     "Libreng pagpaparehistro sa beta",
     "Silipin",
     "Pitong key, isang linya ng tiyempo.",
@@ -781,6 +781,7 @@ const originalCopy = new WeakMap();
 function translatePageText(value) {
   const key = normalizeCopy(value);
   if (locale === 'en') return value;
+  if (key === 'mobile' && ["en","ja","ko","zh-CN","zh-TW","es","pt-BR","id","th","vi","fil"].includes(locale)) return {"en":"Mobile","ja":"モバイル","ko":"모바일","zh-CN":"移动端","zh-TW":"行動裝置","es":"Móvil","pt-BR":"Dispositivos móveis","id":"Seluler","th":"มือถือ","vi":"Di động","fil":"Mobile"}[locale];
   const index = pageIndex.get(key);
   if (index !== undefined) return pageCopy[locale][index];
   const extra = extraPageIndex.get(key);
@@ -788,7 +789,7 @@ function translatePageText(value) {
   const common = commonIndex.get(key);
   if (common !== undefined) return languages[locale][common];
   if (key === 'momonova studio · online rhythm game') return 'MomoNova Studio · ' + pageCopy[locale][0];
-  if (key === '● pc early access · coming soon') return '● ' + pageCopy[locale][1];
+  if (key === '● early access · coming soon') return '● ' + pageCopy[locale][1];
   const bonus = value.trim().match(/^([+,\d%]+) (bonus(?: gems)?)$/i);
   if (bonus) return bonus[1] + ' ' + pageCopy[locale][bonus[2].toLowerCase() === 'bonus' ? 58 : 59];
   return value;
