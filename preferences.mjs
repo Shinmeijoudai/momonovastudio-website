@@ -1,3 +1,4 @@
+import './features/mode-dialog.mjs';
 import './spotlight.mjs';
 import { extraPageCopy } from './extra-page-copy.mjs';
 import { featureCopy } from './features/copy.mjs';
