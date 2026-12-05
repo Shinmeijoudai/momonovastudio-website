@@ -1,8 +1,8 @@
 .policy-hub{max-width:920px;margin-inline:auto}
 .policy-note{color:#d9c9e3}
 .policy-categories{display:grid;gap:.45rem;margin-block:1rem}
-.policy-category{width:fit-content;max-width:100%;padding:0;margin:0;border:1px solid #674664;border-radius:14px;background:linear-gradient(125deg,#2b1c36,#1c1827)}
-.policy-category[open]{width:min(100%,660px);border-color:#dc82be}
+.policy-category{width:min(100%,34rem);max-width:100%;padding:0;margin:0;border:1px solid #674664;border-radius:14px;background:linear-gradient(125deg,#2b1c36,#1c1827)}
+.policy-category[open]{border-color:#dc82be}
 .policy-category summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;min-height:44px;padding:.4rem .8rem;border-radius:14px;font-size:1rem;font-weight:750;list-style:none}
 .policy-category summary::-webkit-details-marker{display:none}
 .policy-category summary::after{content:"+";color:#ff9ed3;font-size:1.35rem}
