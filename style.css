@@ -52,8 +52,15 @@
 .preference-menu summary::-webkit-details-marker{display:none}
 .preference-trigger{display:grid;place-items:center;width:44px;height:44px;border:1px solid #726081;border-radius:.65rem;background:#212331;cursor:pointer;overflow:hidden}
 .preference-trigger:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.player-trigger{width:54px}
-.player-trigger img{width:100%;height:100%;object-fit:cover}
+.player-trigger{width:54px;border:0;background:transparent}
+.player-trigger img{display:block;width:88%;height:88%;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+  .player-trigger:not(.is-off) img{animation:music-icon-pulse 1.8s ease-in-out infinite}
+}
+@keyframes music-icon-pulse{
+  0%,100%{transform:scale(.96);filter:drop-shadow(0 0 2px #6af6ec55)}
+  50%{transform:scale(1.08);filter:drop-shadow(0 0 5px #6af6ecaa)}
+}
 .preference-panel{position:absolute;right:max(1rem,calc((100vw - 1120px)/2));top:100%;z-index:3;padding:.7rem;border:1px solid #726081;border-radius:.7rem;background:#212331;box-shadow:0 8px 26px #0008}
 .music-controls{display:flex;align-items:center;gap:.55rem;margin-top:.4rem}
 
