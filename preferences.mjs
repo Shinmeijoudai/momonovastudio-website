@@ -928,6 +928,11 @@ async function navigate(url, push) {
       else if (incoming) document.body.append(incoming);
     }
     document.title = page.title;
+    const activeHref = page.querySelector('#nav a[aria-current="page"]')?.getAttribute('href');
+    for (const link of document.querySelectorAll('#nav a[href]')) {
+      if (link.getAttribute('href') === activeHref) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
     document.querySelector('.nav')?.classList.remove('open');
     document.querySelector('.menu')?.setAttribute('aria-expanded', 'false');
     applyLanguage(locale);
