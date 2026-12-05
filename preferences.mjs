@@ -1,3 +1,4 @@
+import './spotlight.mjs';
 import { extraPageCopy } from './extra-page-copy.mjs';
 import { featureCopy } from './features/copy.mjs';
 import { languages } from './languages.mjs?v=account';
