@@ -1,3 +1,4 @@
+import { extraPageCopy } from './extra-page-copy.mjs';
 import { featureCopy } from './features/copy.mjs';
 import { languages } from './languages.mjs?v=account';
 
@@ -768,6 +769,7 @@ const pageCopy = {
 };
 const normalizeCopy = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
 const pageIndex = new Map(pageCopy.en.map((value, i) => [normalizeCopy(value), i]));
+const extraPageIndex = new Map(extraPageCopy.en.map((value, i) => [normalizeCopy(value), i]));
 const commonIndex = new Map(languages.en.map((value, i) => [normalizeCopy(value), i]));
 const originalCopy = new WeakMap();
 
@@ -776,11 +778,12 @@ function translatePageText(value) {
   if (locale === 'en') return value;
   const index = pageIndex.get(key);
   if (index !== undefined) return pageCopy[locale][index];
+  const extra = extraPageIndex.get(key);
+  if (extra !== undefined) return extraPageCopy[locale][extra];
   const common = commonIndex.get(key);
   if (common !== undefined) return languages[locale][common];
   if (key === 'momonova studio · online rhythm game') return 'MomoNova Studio · ' + pageCopy[locale][0];
   if (key === '● pc early access · coming soon') return '● ' + pageCopy[locale][1];
-  if (key === 'preview the planned usd prices below. bigger packs include more bonus gems. purchases open when top-ups launch.') return pageCopy[locale][60];
   const bonus = value.trim().match(/^([+,\d%]+) (bonus(?: gems)?)$/i);
   if (bonus) return bonus[1] + ' ' + pageCopy[locale][bonus[2].toLowerCase() === 'bonus' ? 58 : 59];
   return value;
