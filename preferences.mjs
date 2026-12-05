@@ -5,7 +5,10 @@ import { featureCopy } from './features/copy.mjs';
 import { languages } from './languages.mjs?v=account';
 
 const language = document.querySelector('#site-language');
-const languageLabels = document.querySelectorAll('#site-language-label, #site-language-select-label');
+const languageLabel = document.querySelector('#site-language-label');
+const languageCode = document.querySelector('#site-language-code');
+const languageButtons = language.querySelectorAll('[data-language]');
+const languageCodes = { 'zh-CN': 'ZH-CN', 'zh-TW': 'ZH-TW', 'pt-BR': 'PT-BR' };
 const playerLabel = document.querySelector('#site-player-label');
 const music = document.querySelector('#site-music');
 const toggle = document.querySelector('#site-music-toggle');
@@ -812,8 +815,12 @@ function localizePageCopy() {
 function applyLanguage(value) {
   locale = Object.hasOwn(languages, value) ? value : defaultLocale;
   const words = languages[locale];
-  language.value = locale;
-  languageLabels.forEach(label => { label.textContent = words[1]; label.lang = locale; });
+  languageCode.textContent = languageCodes[locale] ?? locale.toUpperCase();
+  languageLabel.textContent = words[1] + ' · ' + words[0];
+  languageLabel.lang = locale;
+  languageButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === locale));
+  });
   playerLabel.textContent = words[6];
   playerLabel.lang = locale;
   toggle.lang = locale;
@@ -868,9 +875,14 @@ document.addEventListener('click', event => {
   music.pause();
 }, true);
 
-language.addEventListener('change', () => {
-  applyLanguage(language.value);
+language.addEventListener('click', event => {
+  const button = event.target.closest('[data-language]');
+  if (!button) return;
+  applyLanguage(button.dataset.language);
   save(languageKey, locale);
+  const menu = language.closest('details');
+  menu.open = false;
+  menu.querySelector('summary').focus();
 });
 music.addEventListener('play', renderMusic);
 music.addEventListener('pause', renderMusic);

@@ -138,3 +138,9 @@ h1, h2 { letter-spacing: -.025em; }
 .skin-grid small{color:#ff8fc0;font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.skin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.how-to{grid-template-columns:1fr}.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.skin-grid span{font-size:.82rem}}
+
+.language-code{font-size:.78rem;font-weight:800;white-space:nowrap;letter-spacing:.015em;color:#ffe3f5}
+.language-list{display:grid;gap:4px;width:min(220px,66vw);max-height:min(60vh,420px);overflow:auto;overscroll-behavior:contain}
+.language-list button{min-height:38px;padding:.35rem .65rem;border:1px solid transparent;border-radius:7px;background:transparent;color:#f6eafb;text-align:left;font:inherit;cursor:pointer}
+.language-list button:hover,.language-list button:focus-visible{background:#382740;outline:2px solid #91fff4;outline-offset:-2px}
+.language-list button[aria-pressed="true"]{background:#49233e;border-color:#bd628f;color:#ffd3eb}
