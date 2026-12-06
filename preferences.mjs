@@ -1,3 +1,13 @@
+import copy0 from './locale/ja.mjs';
+import copy1 from './locale/ko.mjs';
+import copy2 from './locale/zh-CN.mjs';
+import copy3 from './locale/zh-TW.mjs';
+import copy4 from './locale/es.mjs';
+import copy5 from './locale/pt-BR.mjs';
+import copy6 from './locale/id.mjs';
+import copy7 from './locale/th.mjs';
+import copy8 from './locale/vi.mjs';
+import copy9 from './locale/fil.mjs';
 import './features/mode-dialog.mjs';
 import './spotlight.mjs';
 import { extraPageCopy } from './extra-page-copy.mjs';
@@ -777,6 +787,10 @@ const pageIndex = new Map(pageCopy.en.map((value, i) => [normalizeCopy(value), i
 const extraPageIndex = new Map(extraPageCopy.en.map((value, i) => [normalizeCopy(value), i]));
 const commonIndex = new Map(languages.en.map((value, i) => [normalizeCopy(value), i]));
 const originalCopy = new WeakMap();
+const originalAttributes = new WeakMap();
+const supplementalCopy = { "ja": copy0, "ko": copy1, "zh-CN": copy2, "zh-TW": copy3, "es": copy4, "pt-BR": copy5, "id": copy6, "th": copy7, "vi": copy8, "fil": copy9 };
+let pageTitle = document.title;
+
 
 function translatePageText(value) {
   const key = normalizeCopy(value);
@@ -792,14 +806,28 @@ function translatePageText(value) {
   if (key === '● early access · coming soon') return '● ' + pageCopy[locale][1];
   const bonus = value.trim().match(/^([+,\d%]+) (bonus(?: gems)?)$/i);
   if (bonus) return bonus[1] + ' ' + pageCopy[locale][bonus[2].toLowerCase() === 'bonus' ? 58 : 59];
-  return value;
+  return supplementalCopy[locale]?.[key] ?? value;
 }
 
 function localizePageCopy() {
   document.documentElement.lang = locale;
+  document.title = translatePageText(pageTitle);
+  for (const element of document.querySelectorAll('[aria-label], [alt], [title], [placeholder]')) {
+    if (element.closest('.site-preferences, [lang="th"].policy-th')) continue;
+    const original = originalAttributes.get(element) ?? new Map();
+    originalAttributes.set(element, original);
+    for (const attr of ['aria-label', 'alt', 'title', 'placeholder']) {
+      if (!element.hasAttribute(attr)) continue;
+      if (!original.has(attr)) original.set(attr, element.getAttribute(attr));
+      element.setAttribute(attr, translatePageText(original.get(attr)));
+    }
+  }
+  for (const option of document.querySelectorAll('select option:not([value])')) {
+    option.setAttribute('value', option.value);
+  }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      if (!node.data.trim() || node.parentElement.closest('script, style, [data-copy], .site-preferences')) return NodeFilter.FILTER_REJECT;
+      if (!node.data.trim() || node.parentElement.closest('script, style, [data-copy], [data-feature-copy], .policy-th, .site-preferences')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
   });
@@ -901,6 +929,13 @@ for (const event of ['click', 'keydown']) {
     playMusic();
   });
 }
+document.addEventListener('momonova:status', event => {
+  const output = event.target;
+  if (output.firstChild?.nodeType !== Node.TEXT_NODE) return;
+  const value = output.firstChild.data;
+  originalCopy.set(output.firstChild, value);
+  output.firstChild.data = translatePageText(value);
+});
 applyLanguage(stored(languageKey));
 playMusic();
 
@@ -950,7 +985,7 @@ async function navigate(url, push) {
       else if (current) current.remove();
       else if (incoming) document.body.append(incoming);
     }
-    document.title = page.title;
+    pageTitle = page.title;
     const activeHref = page.querySelector('#nav a[aria-current="page"]')?.getAttribute('href');
     for (const link of document.querySelectorAll('#nav a[href]')) {
       if (link.getAttribute('href') === activeHref) link.setAttribute('aria-current', 'page');

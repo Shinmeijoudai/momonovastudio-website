@@ -43,6 +43,7 @@ async function api(route,data){
 function status(form,message,ok=false){
  const output=form.querySelector('output');
  output.textContent=message;
+ output.dispatchEvent(new Event('momonova:status', { bubbles: true }));
  output.classList.toggle('ok',ok);
 }
 function fields(form){
