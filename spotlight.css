@@ -21,3 +21,7 @@
 .spotlight-controls button[aria-current]{color:#ffe0f3;background:#542342}
 .spotlight-controls button:focus-visible{outline:2px solid #9efaf1;outline-offset:-2px}
 .spotlight-count{font-size:.8rem;white-space:nowrap;color:#ffd0e8}
+
+.spotlight-card--poster{display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(ellipse at center,#38203d,#181220 75%)}
+.spotlight-card--poster img{min-height:0;object-fit:contain;object-position:center}
+.spotlight-card--poster .spotlight-caption{position:relative;inset:auto;padding:.65rem clamp(1rem,4vw,2.1rem);background:#181220}
