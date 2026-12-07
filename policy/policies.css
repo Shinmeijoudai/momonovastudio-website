@@ -20,3 +20,11 @@ html[lang="th"] .policy-hub .policy-th{display:inline}
 
 .policy-privacy{max-width:66ch;scroll-margin-top:6rem;margin-block:2rem}
 .policy-privacy h3{font-size:1.1rem;margin-block:1.4rem .4rem}
+
+.policy-category .policy-topic{margin:0;padding:0;border:0;border-top:1px solid #563850;border-radius:0;background:transparent}
+.policy-category .policy-topic summary{padding:.55rem 1.1rem;border-radius:0;font-size:.95rem;font-weight:650}
+.policy-category .policy-topic summary:hover{background:#38223d}
+.policy-topic-body{padding:.2rem 1.1rem 1rem;color:#f0e6f4;line-height:1.65}
+.policy-topic-body h3{font-size:1rem;margin:.9rem 0 .25rem}
+.policy-topic-body p{margin:.25rem 0 .85rem}
+.policy-topic-body .btn{margin-top:.35rem}
