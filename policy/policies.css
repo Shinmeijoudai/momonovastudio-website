@@ -17,3 +17,6 @@
 .policy-content p{margin:.2rem 0 1rem}
 .policy-hub .policy-th,html[lang="th"] .policy-hub .policy-en{display:none}
 html[lang="th"] .policy-hub .policy-th{display:inline}
+
+.policy-privacy{max-width:66ch;scroll-margin-top:6rem;margin-block:2rem}
+.policy-privacy h3{font-size:1.1rem;margin-block:1.4rem .4rem}
