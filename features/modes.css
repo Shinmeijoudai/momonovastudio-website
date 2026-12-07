@@ -1,4 +1,4 @@
-.feature-hero{background:#15151e;padding:clamp(1rem,3vw,2rem) 0 clamp(1.5rem,3vw,2.5rem)}
+.feature-hero{padding:clamp(1rem,3vw,2rem) 0 clamp(1.5rem,3vw,2.5rem)}
 .feature-hero h1{font-size:clamp(2.3rem,7vw,5.25rem);line-height:1.05}
 .feature-instruction{color:#ffd1ed;margin-bottom:0}
 .feature-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1rem;padding-block:1rem 4rem}
@@ -16,7 +16,7 @@
 .mode-info{padding:1rem;border-top:1px solid #51405c;color:#f0e6f4}
 .mode-info p{margin:0}
 .mode-info a{display:inline-block;margin-top:.75rem;color:#91fff4;text-decoration:underline}
-@media(max-width:760px){.feature-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.feature-hero{background-position:58% center}.mode-card img{height:clamp(90px,25vw,160px)}}
+@media(max-width:760px){.feature-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.mode-card img{height:clamp(90px,25vw,160px)}}
 
 .mode-dialog{box-sizing:border-box;width:min(calc(100% - 28px),480px);max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #ef79be;border-radius:18px;background:#21192c;color:#fff;box-shadow:0 0 28px #e76baa55;overflow:auto;overscroll-behavior:contain}
 .mode-dialog::backdrop{background:#09070dda}
@@ -27,6 +27,24 @@
 .mode-dialog-close:focus-visible{outline:2px solid #7af4ed;outline-offset:2px}
 html:has(.mode-dialog[open]){overflow:hidden}
 
-.feature-hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
-.feature-poster{display:block;width:min(100%,50svh);height:auto;justify-self:end}
-@media(max-width:700px){.feature-hero-layout{grid-template-columns:minmax(0,1fr)}.feature-poster{width:min(100%,380px);justify-self:center}}
+
+.features-main{position:relative;isolation:isolate;background:#15151e}
+.feature-hero{display:flex;align-items:center;min-height:72svh}
+.feature-hero-copy{max-width:min(52%,39rem)}
+.feature-poster{
+  position:fixed;
+  inset:0 0 auto auto;
+  z-index:-1;
+  width:52vw;
+  height:100svh;
+  object-fit:cover;
+  object-position:center 65%;
+  pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 38%),linear-gradient(to top,transparent,#000 32%);
+  mask-composite:intersect;
+}
+@media(max-width:700px){
+  .feature-hero{min-height:65svh}
+  .feature-hero-copy{max-width:28rem}
+  .feature-poster{width:75vw;opacity:.48}
+}
