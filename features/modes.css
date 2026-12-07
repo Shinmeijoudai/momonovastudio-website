@@ -27,5 +27,6 @@
 .mode-dialog-close:focus-visible{outline:2px solid #7af4ed;outline-offset:2px}
 html:has(.mode-dialog[open]){overflow:hidden}
 
-.feature-poster{display:block;width:100%;height:auto;margin:0 0 clamp(1rem,3vw,2rem)}
+.feature-poster{display:block;width:min(100%,56.25svh);height:auto;margin:0 auto clamp(1rem,3vw,2rem)}
+@media(max-width:600px){.feature-poster{width:100%}}
 .feature-hero{padding-top:0}
