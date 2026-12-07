@@ -1,0 +1,4 @@
+.registration-page{position:relative;isolation:isolate}
+.registration-page::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:clamp(420px,60vw,840px);background:url('/assets/early-access-background.webp') top right/auto 100% no-repeat;mask-image:linear-gradient(to left,#000 0%,#000 24%,transparent 38%),linear-gradient(#000 65%,transparent);mask-composite:intersect;opacity:.72;pointer-events:none}
+.registration-page .form{background:#1c1929f7}
+@media(max-width:700px){.registration-page::before{height:340px;opacity:.4;mask-image:linear-gradient(to left,#000 18%,transparent 64%),linear-gradient(#000 55%,transparent)}}
